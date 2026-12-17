@@ -61,6 +61,7 @@ Bez Redux, bez bibliotek UI, bez Alembica (tabela tworzona przy starcie przez `B
     ├── .dockerignore
     ├── Dockerfile
     ├── package.json
+    ├── package-lock.json
     ├── vite.config.js
     ├── index.html
     └── src/

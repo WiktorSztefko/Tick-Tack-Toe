@@ -43,15 +43,15 @@ Szczegóły wymagań: zob. `CLAUDE.md`. Commity wykonuje użytkownik ręcznie, n
 
 ## Etap 3 — Logika gry i AI (czysty JavaScript)
 
-- [ ] Inicjalizacja projektu React + Vite w `frontend/` (`package.json`, `vite.config.js`, `index.html`, `main.jsx`)
-- [ ] `frontend/Dockerfile` (Node LTS, `npm install`, `npm run dev -- --host`)
-- [ ] `game/logic.js`: stała `WIN_LINES`
-- [ ] `game/logic.js`: `checkWinner(board)` zwracająca zwycięzcę i zwycięską linię
-- [ ] `game/logic.js`: `isDraw(board)`
-- [ ] `game/ai.js`: `getComputerMove(board)` — krok 1: wygraj, jeśli możesz
-- [ ] `game/ai.js`: krok 2: zablokuj wygraną gracza
-- [ ] `game/ai.js`: krok 3: losowe wolne pole
-- [ ] Ręcznie sprawdzić funkcje na kilku przykładowych planszach (np. w konsoli lub prostym skrypcie)
+- [x] Inicjalizacja projektu React + Vite w `frontend/` (`package.json`, `vite.config.js`, `index.html`, `main.jsx`, tymczasowy `App.jsx`), `package-lock.json`
+- [x] `frontend/Dockerfile` (Node 24 LTS, `npm ci`, `npm run dev -- --host`)
+- [x] `game/logic.js`: stała `WIN_LINES`
+- [x] `game/logic.js`: `checkWinner(board)` zwracająca zwycięzcę i zwycięską linię
+- [x] `game/logic.js`: `isDraw(board)`
+- [x] `game/ai.js`: `getComputerMove(board)` — krok 1: wygraj, jeśli możesz
+- [x] `game/ai.js`: krok 2: zablokuj wygraną gracza
+- [x] `game/ai.js`: krok 3: losowe wolne pole
+- [x] Ręcznie sprawdzić funkcje na kilku przykładowych planszach (np. w konsoli lub prostym skrypcie)
 
 **Gotowe, gdy:** logika i AI działają bez zależności od Reacta i poprawnie rozpoznają wygraną, remis oraz ruchy blokujące.
 
@@ -59,15 +59,15 @@ Szczegóły wymagań: zob. `CLAUDE.md`. Commity wykonuje użytkownik ręcznie, n
 
 ## Etap 4 — Interfejs użytkownika (React)
 
-- [ ] `App.jsx`: układ dwukolumnowy — plansza po lewej, panel po prawej
-- [ ] `App.css`: style planszy, wyszarzenie zablokowanej planszy, podświetlenie zwycięskiej linii, układ responsywny (panel pod planszą na wąskich ekranach)
-- [ ] `Square.jsx`: pojedyncze pole (X / O / puste, stan zablokowany)
-- [ ] `Board.jsx`: plansza 3×3
-- [ ] `PlayerForm.jsx`: pole „Nazwa gracza” + przycisk „Graj”, nieaktywny przy pustej nazwie
-- [ ] Status gry w panelu („Twój ruch”, „Komputer myśli…”, „Wygrałeś!”, „Przegrałeś”, „Remis”)
-- [ ] Licznik czasu bieżącej partii
-- [ ] `GameHistory.jsx`: tabela ostatnich gier (nazwa, wynik, czas, data) — na razie z danymi testowymi
-- [ ] Teksty w UI po polsku
+- [x] `App.jsx`: układ dwukolumnowy — plansza po lewej, panel po prawej
+- [x] `App.css`: style planszy, wyszarzenie zablokowanej planszy, podświetlenie zwycięskiej linii, układ responsywny (panel pod planszą na wąskich ekranach)
+- [x] `Square.jsx`: pojedyncze pole (X / O / puste, stan zablokowany)
+- [x] `Board.jsx`: plansza 3×3
+- [x] `PlayerForm.jsx`: pole „Nazwa gracza” + przycisk „Graj”, nieaktywny przy pustej nazwie
+- [x] Status gry w panelu („Twój ruch”, „Komputer myśli…”, „Wygrałeś!”, „Przegrałeś”, „Remis”)
+- [x] Licznik czasu bieżącej partii
+- [x] `GameHistory.jsx`: tabela ostatnich gier (nazwa, wynik, czas, data) — dane demo zastąpione danymi z API (patrz Etap 5)
+- [x] Teksty w UI po polsku
 
 **Gotowe, gdy:** wszystkie elementy są widoczne na stronie i wyglądają poprawnie (bez pełnej logiki rozgrywki).
 
@@ -75,15 +75,17 @@ Szczegóły wymagań: zob. `CLAUDE.md`. Commity wykonuje użytkownik ręcznie, n
 
 ## Etap 5 — Rozgrywka i integracja z API
 
-- [ ] Plansza zablokowana na starcie aplikacji
+- [x] Plansza zablokowana na starcie aplikacji (pusta plansza, status startowy, licznik 00:00)
 - [ ] „Graj”: czyści planszę, odblokowuje ją, zapisuje czas startu, uruchamia licznik, blokuje pole nazwy
 - [ ] Ruch gracza (X): nie można kliknąć zajętego pola
 - [ ] Sprawdzanie wyniku po każdym ruchu
 - [ ] Ruch komputera (O) po ~400 ms, plansza zablokowana w tym czasie
 - [ ] Koniec gry: blokada planszy, podświetlenie zwycięskiej linii, zatrzymanie licznika
-- [ ] `api.js`: `saveGame()` i `getGames()` z adresem z `VITE_API_URL`
+- [x] `api.js`: `getGames()` z adresem z `VITE_API_URL`
+- [ ] `api.js`: `saveGame()`
 - [ ] Wysłanie wyniku (`WIN`/`LOSE`/`DRAW`, czas w sekundach) przez `POST /api/games`
-- [ ] Pobranie historii przy starcie i odświeżenie jej po każdej partii
+- [x] Pobranie historii przy starcie (z bazy, bez danych na sztywno)
+- [ ] Odświeżenie historii po każdej partii
 - [ ] Przycisk zmienia się na „Zagraj ponownie”, pole nazwy znów edytowalne
 - [ ] Obsługa błędu API: komunikat w panelu, gra działa dalej
 
