@@ -9,6 +9,15 @@ async function request(path, options) {
 }
 
 /** Last games from the database, newest first. */
-export function getGames(limit = 10) {
+export function getGames(limit) {
   return request(`/api/games?limit=${limit}`)
+}
+
+/** Saves a finished game: { username, result: 'WIN' | 'LOSE' | 'DRAW', duration_seconds }. */
+export function saveGame(game) {
+  return request('/api/games', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(game),
+  })
 }

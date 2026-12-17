@@ -1,6 +1,6 @@
 # PROJECT.md — Checklista realizacji: Kółko i krzyżyk
 
-Plan pracy podzielony na 6 etapów. Zaznaczaj `[x]` po ukończeniu punktu.
+Plan pracy podzielony na 7 etapów. Zaznaczaj `[x]` po ukończeniu punktu.
 Szczegóły wymagań: zob. `CLAUDE.md`. Commity wykonuje użytkownik ręcznie, najlepiej po zakończeniu każdego etapu.
 
 ---
@@ -76,24 +76,66 @@ Szczegóły wymagań: zob. `CLAUDE.md`. Commity wykonuje użytkownik ręcznie, n
 ## Etap 5 — Rozgrywka i integracja z API
 
 - [x] Plansza zablokowana na starcie aplikacji (pusta plansza, status startowy, licznik 00:00)
-- [ ] „Graj”: czyści planszę, odblokowuje ją, zapisuje czas startu, uruchamia licznik, blokuje pole nazwy
-- [ ] Ruch gracza (X): nie można kliknąć zajętego pola
-- [ ] Sprawdzanie wyniku po każdym ruchu
-- [ ] Ruch komputera (O) po ~400 ms, plansza zablokowana w tym czasie
-- [ ] Koniec gry: blokada planszy, podświetlenie zwycięskiej linii, zatrzymanie licznika
+- [x] „Graj”: czyści planszę, odblokowuje ją, zapisuje czas startu, uruchamia licznik, blokuje pole nazwy
+- [x] Ruch gracza (X): nie można kliknąć zajętego pola
+- [x] Sprawdzanie wyniku po każdym ruchu
+- [x] Ruch komputera (O) po ~400 ms, plansza zablokowana w tym czasie
+- [x] Koniec gry: blokada planszy, podświetlenie zwycięskiej linii, zatrzymanie licznika
 - [x] `api.js`: `getGames()` z adresem z `VITE_API_URL`
-- [ ] `api.js`: `saveGame()`
-- [ ] Wysłanie wyniku (`WIN`/`LOSE`/`DRAW`, czas w sekundach) przez `POST /api/games`
+- [x] `api.js`: `saveGame()`
+- [x] Wysłanie wyniku (`WIN`/`LOSE`/`DRAW`, czas w sekundach) przez `POST /api/games`
 - [x] Pobranie historii przy starcie (z bazy, bez danych na sztywno)
-- [ ] Odświeżenie historii po każdej partii
-- [ ] Przycisk zmienia się na „Zagraj ponownie”, pole nazwy znów edytowalne
-- [ ] Obsługa błędu API: komunikat w panelu, gra działa dalej
+- [x] Odświeżenie historii po każdej partii
+- [x] Historia w panelu ograniczona do 5 ostatnich gier (`HISTORY_LIMIT` w `App.jsx`)
+- [x] Przycisk zmienia się na „Zagraj ponownie”, pole nazwy znów edytowalne
+- [x] Obsługa błędu API: komunikat w panelu, gra działa dalej
 
 **Gotowe, gdy:** można rozegrać pełną partię, a jej wynik od razu pojawia się w historii i w bazie.
 
 ---
 
-## Etap 6 — Dokumentacja i weryfikacja końcowa
+## Etap 6 — Galaktyczny wygląd (Tailwind CSS)
+
+Motyw: **kosmiczne / galaktyczne kółko i krzyżyk** — ciemne tło, neonowe kolory, poświata (glow).
+Zmienia się tylko wygląd — logika gry, API i teksty komunikatów zostają bez zmian.
+
+**Konfiguracja**
+- [x] Instalacja Tailwind CSS (`tailwindcss` + `@tailwindcss/vite`) i podpięcie pluginu w `vite.config.js`
+- [x] `src/index.css`: `@import "tailwindcss"` + motyw w `@theme` (kolory neonowe, tło kosmosu, cienie glow, animacje)
+- [x] Usunięcie `App.css` — style przeniesione do klas Tailwind w komponentach
+- [x] Przebudowa obrazu frontendu z odświeżeniem wolumenu `node_modules` (`docker compose up --build -V frontend`)
+
+**Paleta i tło**
+- [x] Tło: głęboki granat/fiolet z mgławicą (gradienty radialne) i warstwą gwiazd, lekko migoczących
+- [x] Neonowe kolory: X — cyjan, O — magenta, wygrana — neonowa zieleń, przegrana — neonowy róż/czerwień, remis — fiolet
+- [x] Tytuł z neonową poświatą (np. „Galaktyczne kółko i krzyżyk”)
+
+**Plansza**
+- [x] Plansza jako „szklany” panel (półprzezroczystość, `backdrop-blur`) z neonową ramką
+- [x] X i O świecące (`drop-shadow` / `text-shadow` w kolorze znaku), animacja pojawienia się znaku
+- [x] Hover na wolnym polu: delikatna poświata
+- [x] Zablokowana plansza: przygaszona i nieklikalna (nadal czytelnie „wyłączona”)
+- [x] Zwycięska linia: pulsujący neonowy glow
+
+**Panel boczny**
+- [x] Panel w stylu „szkła” z neonową krawędzią
+- [x] Pole nazwy i przycisk „Graj” / „Zagraj ponownie” w neonowym stylu (focus i hover z poświatą, czytelny stan nieaktywny)
+- [x] Status gry w kolorze zależnym od stanu; „Komputer myśli…” z pulsowaniem
+- [x] Licznik czasu w stylu wyświetlacza (czcionka monospace, neon)
+- [x] Tabela historii na ciemnym tle, neonowe etykiety wyników
+- [x] Komunikaty o błędach API w neonowo-czerwonym stylu
+
+**Jakość**
+- [x] Układ responsywny zachowany (panel pod planszą na wąskich ekranach)
+- [x] Czytelny kontrast tekstu na ciemnym tle
+- [x] `prefers-reduced-motion`: wyłączenie animacji dla osób, które tego potrzebują
+- [x] Rozgrywka działa jak przed zmianą (ponowny test pełnej partii, wygranej, przegranej, remisu i błędów API)
+
+**Gotowe, gdy:** gra ma spójny, ciemny, neonowy „kosmiczny” wygląd zbudowany na Tailwind CSS, a cała funkcjonalność z Etapu 5 działa bez zmian.
+
+---
+
+## Etap 7 — Dokumentacja i weryfikacja końcowa
 
 - [ ] `README.md`: opis projektu, wymagania (Docker), kroki uruchomienia (`cp .env.example .env`, `docker compose up --build`), adresy (front, `/docs`), komenda `psql` do podglądu bazy
 - [ ] Test na czysto: `docker compose down -v`, potem `docker compose up --build` — wszystkie 3 serwisy wstają bez dodatkowych kroków

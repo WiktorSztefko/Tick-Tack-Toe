@@ -23,12 +23,12 @@ Bez zbędnych zależności, bez nadmiarowej architektury.
 
 | Warstwa   | Technologia                                                         |
 |-----------|---------------------------------------------------------------------|
-| Frontend  | React 18 + Vite (JavaScript), czysty CSS, `fetch` (bez axios)       |
+| Frontend  | React 18 + Vite (JavaScript), Tailwind CSS (plugin `@tailwindcss/vite`), `fetch` (bez axios) |
 | Backend   | Python 3.12 + FastAPI + Uvicorn, SQLAlchemy 2.x, psycopg (v3), Pydantic v2 |
 | Baza      | PostgreSQL 16 (obraz `postgres:16-alpine`) w Dockerze               |
 | Uruchomienie | Docker Compose (3 serwisy: `db`, `backend`, `frontend`)          |
 
-Bez Redux, bez bibliotek UI, bez Alembica (tabela tworzona przy starcie przez `Base.metadata.create_all`).
+Bez Redux, bez bibliotek komponentów UI (Tailwind to tylko narzędzie do stylowania), bez Alembica (tabela tworzona przy starcie przez `Base.metadata.create_all`).
 
 ## 4. Struktura katalogów
 
@@ -67,7 +67,7 @@ Bez Redux, bez bibliotek UI, bez Alembica (tabela tworzona przy starcie przez `B
     └── src/
         ├── main.jsx
         ├── App.jsx           # układ: plansza + panel boczny
-        ├── App.css
+        ├── index.css         # @import "tailwindcss" + motyw (@theme: neonowe kolory, glow, animacje)
         ├── api.js            # saveGame(), getGames()
         ├── game/
         │   ├── logic.js      # checkWinner(), isDraw(), WIN_LINES
@@ -133,7 +133,7 @@ Przepływ żądania: **endpoint → service → repository → model/baza**. Ka�
   1. formularzem: pole tekstowe „Nazwa gracza” + przycisk **„Graj”**,
   2. statusem gry (np. „Twój ruch”, „Komputer myśli…”, „Wygrałeś!”, „Przegrałeś”, „Remis”),
   3. licznikiem czasu bieżącej partii,
-  4. tabelą **ostatnich 10 gier** z bazy (nazwa, wynik, czas, data).
+  4. tabelą **ostatnich 5 gier** z bazy (frontend wywołuje `GET /api/games?limit=5`) (nazwa, wynik, czas, data).
 - Na wąskich ekranach panel może przejść pod planszę.
 
 ### Przepływ
@@ -154,6 +154,12 @@ Prosta strategia, w tej kolejności:
 
 Logika gry (`logic.js`, `ai.js`) ma być czystymi funkcjami bez zależności od Reacta.
 
+### Wygląd
+- Motyw **galaktyczny / kosmiczny**: ciemne tło (granat, fiolet, mgławica, gwiazdy), neonowe kolory z poświatą.
+- X — neonowy cyjan, O — neonowa magenta; wygrana — zieleń, przegrana — róż/czerwień, remis — fiolet.
+- Stylowanie klasami Tailwind w komponentach; wspólne kolory, cienie i animacje w `@theme` w `index.css`.
+- Animacje respektują `prefers-reduced-motion`; tekst musi mieć czytelny kontrast.
+
 ### Konfiguracja
 - Adres API z `import.meta.env.VITE_API_URL` (domyślnie `http://localhost:8000`).
 
@@ -163,6 +169,7 @@ Logika gry (`logic.js`, `ai.js`) ma być czystymi funkcjami bez zależności od 
 - `db`: `postgres:16-alpine`, port `5432:5432`, wolumen `pgdata`, zmienne `POSTGRES_USER/PASSWORD/DB` z `.env`, healthcheck `pg_isready`.
 - `backend`: build `./backend`, port `8000:8000`, `uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload`, kod zamontowany jako wolumen (hot reload).
 - `frontend`: build `./frontend`, port `5173:5173`, `npm run dev -- --host`, kod zamontowany jako wolumen + anonimowy wolumen na `node_modules`.
+  Po zmianie zależności w `package.json` przebuduj frontend z odświeżeniem tego wolumenu: `docker compose up -d --build -V frontend`.
 
 Domyślne wartości `.env.example`:
 ```
@@ -190,9 +197,10 @@ docker compose up --build
 1. Pliki główne: `.gitignore` (`node_modules`, `__pycache__`, `*.pyc`, `.env`, `dist`, `venv/`, `.DS_Store`), `.env.example`, `docker-compose.yml`, `.dockerignore` w `backend/` i `frontend/`.
 2. Backend: model ORM, schematy, repository, service, endpointy; sprawdzenie `/api/health` i `/docs`.
 3. Frontend: logika gry + AI, komponenty, połączenie z API.
-4. `README.md` z instrukcją uruchomienia.
-5. Weryfikacja end-to-end: `docker compose up --build`, zagranie partii, sprawdzenie rekordu w bazie przez `psql`.
-6. Podsumowanie zmian + propozycja opisu commita (bez commitowania).
+4. Wygląd: galaktyczny motyw w Tailwind CSS (bez zmian w logice).
+5. `README.md` z instrukcją uruchomienia.
+6. Weryfikacja end-to-end: `docker compose up --build`, zagranie partii, sprawdzenie rekordu w bazie przez `psql`.
+7. Podsumowanie zmian + propozycja opisu commita (bez commitowania).
 
 ## 10. Kryteria akceptacji
 
@@ -200,7 +208,7 @@ docker compose up --build
 - [ ] Plansza nie reaguje na kliknięcia przed podaniem nazwy i kliknięciem „Graj”.
 - [ ] Gracz gra X i zaczyna; komputer odpowiada ruchem O, wygrywa gdy może i blokuje wygraną gracza.
 - [ ] Po zakończeniu partii w tabeli `games` pojawia się rekord z nazwą, wynikiem (`WIN`/`LOSE`/`DRAW`), czasem w sekundach i datą.
-- [ ] Panel obok planszy pokazuje 10 ostatnich gier, odświeżany po każdej partii.
+- [ ] Panel obok planszy pokazuje 5 ostatnich gier, odświeżany po każdej partii.
 - [ ] Nie można kliknąć zajętego pola ani grać po zakończeniu partii.
 - [ ] Agent nie wykonał żadnego commita ani pusha.
 
