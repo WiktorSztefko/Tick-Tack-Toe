@@ -137,13 +137,15 @@ Zmienia się tylko wygląd — logika gry, API i teksty komunikatów zostają be
 
 ## Etap 7 — Dokumentacja i weryfikacja końcowa
 
-- [ ] `README.md`: opis projektu, wymagania (Docker), kroki uruchomienia (`cp .env.example .env`, `docker compose up --build`), adresy (front, `/docs`), komenda `psql` do podglądu bazy
-- [ ] Test na czysto: `docker compose down -v`, potem `docker compose up --build` — wszystkie 3 serwisy wstają bez dodatkowych kroków
-- [ ] Rozegrać partię zakończoną wygraną, przegraną i remisem — sprawdzić 3 rekordy w bazie
-- [ ] Sprawdzić, że komputer wygrywa, gdy może, i blokuje wygraną gracza
-- [ ] Sprawdzić blokadę planszy przed „Graj” i po zakończeniu partii
-- [ ] Przejść kryteria akceptacji z `CLAUDE.md` (sekcja 10)
-- [ ] Upewnić się, że `.env` nie trafia do repozytorium (`git status`)
-- [ ] Podsumowanie zmian + propozycja opisu commita (commit wykonuje użytkownik)
+- [x] `README.md`: opis projektu, wymagania (Docker), kroki uruchomienia (`cp .env.example .env`, `docker compose up --build`), adresy (front, `/docs`), komenda `psql` do podglądu bazy
+- [x] Test na czysto: `docker compose down -v`, potem `docker compose up --build` — wszystkie 3 serwisy wstają bez dodatkowych kroków (wykonany na kopii repo jako osobny projekt Dockera, żeby nie kasować zapisanych gier; build bez cache, start ok. 26 s)
+- [x] Brak `.env`: `docker compose` zatrzymuje się z czytelnym komunikatem (`${ZMIENNA:?...}` w `docker-compose.yml`)
+- [x] Backend: lint `ruff` bez uwag, zależności FastAPI w stylu `Annotated[..., Depends()]`
+- [x] Rozegrać partię zakończoną wygraną, przegraną i remisem — sprawdzić 3 rekordy w bazie
+- [x] Sprawdzić, że komputer wygrywa, gdy może, i blokuje wygraną gracza
+- [x] Sprawdzić blokadę planszy przed „Graj” i po zakończeniu partii
+- [x] Przejść kryteria akceptacji z `CLAUDE.md` (sekcja 10)
+- [x] Upewnić się, że `.env` nie trafia do repozytorium (`git status`)
+- [x] Podsumowanie zmian + propozycja opisu commita (commit wykonuje użytkownik)
 
 **Gotowe, gdy:** wszystkie kryteria akceptacji są spełnione, a projekt jest gotowy do ręcznego commita.

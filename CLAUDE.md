@@ -171,6 +171,8 @@ Logika gry (`logic.js`, `ai.js`) ma być czystymi funkcjami bez zależności od 
 - `frontend`: build `./frontend`, port `5173:5173`, `npm run dev -- --host`, kod zamontowany jako wolumen + anonimowy wolumen na `node_modules`.
   Po zmianie zależności w `package.json` przebuduj frontend z odświeżeniem tego wolumenu: `docker compose up -d --build -V frontend`.
 
+Wszystkie zmienne w `docker-compose.yml` są wymagane (`${ZMIENNA:?komunikat}`) — bez `.env` Compose kończy się czytelnym błędem zamiast startować z pustą konfiguracją.
+
 Domyślne wartości `.env.example`:
 ```
 POSTGRES_USER=ttt
@@ -204,13 +206,13 @@ docker compose up --build
 
 ## 10. Kryteria akceptacji
 
-- [ ] `docker compose up --build` na czystym repo uruchamia wszystkie 3 serwisy bez ręcznych kroków (poza `cp .env.example .env`).
-- [ ] Plansza nie reaguje na kliknięcia przed podaniem nazwy i kliknięciem „Graj”.
-- [ ] Gracz gra X i zaczyna; komputer odpowiada ruchem O, wygrywa gdy może i blokuje wygraną gracza.
-- [ ] Po zakończeniu partii w tabeli `games` pojawia się rekord z nazwą, wynikiem (`WIN`/`LOSE`/`DRAW`), czasem w sekundach i datą.
-- [ ] Panel obok planszy pokazuje 5 ostatnich gier, odświeżany po każdej partii.
-- [ ] Nie można kliknąć zajętego pola ani grać po zakończeniu partii.
-- [ ] Agent nie wykonał żadnego commita ani pusha.
+- [x] `docker compose up --build` na czystym repo uruchamia wszystkie 3 serwisy bez ręcznych kroków (poza `cp .env.example .env`).
+- [x] Plansza nie reaguje na kliknięcia przed podaniem nazwy i kliknięciem „Graj”.
+- [x] Gracz gra X i zaczyna; komputer odpowiada ruchem O, wygrywa gdy może i blokuje wygraną gracza.
+- [x] Po zakończeniu partii w tabeli `games` pojawia się rekord z nazwą, wynikiem (`WIN`/`LOSE`/`DRAW`), czasem w sekundach i datą.
+- [x] Panel obok planszy pokazuje 5 ostatnich gier, odświeżany po każdej partii.
+- [x] Nie można kliknąć zajętego pola ani grać po zakończeniu partii.
+- [x] Agent nie wykonał żadnego commita ani pusha.
 
 ## 11. Styl kodu
 
